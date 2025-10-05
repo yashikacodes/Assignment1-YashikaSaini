@@ -7,6 +7,7 @@
 
 import CoreData
 
+
 struct PersistenceController {
     static let shared = PersistenceController()
 
@@ -54,4 +55,32 @@ struct PersistenceController {
         })
         container.viewContext.automaticallyMergesChangesFromParent = true
     }
+    
+    func saveContext(){
+        let context = container.viewContext
+        
+        if context.hasChanges{
+            do{
+                try context.save()
+            }
+            catch{
+                print ("Error saving Context")
+            }
+        }
+        
+    }
+    
+    func saveEntry(n : String, e : String, a : String, addr : String, ava : String ){
+        let newEntry = Entries(context: container.viewContext)
+        
+        newEntry.id = UUID()
+        newEntry.name = n
+        newEntry.email = e
+        newEntry.age = a
+        newEntry.address = addr
+        newEntry.avatar = ava
+        
+        saveContext()
+    }
+    
 }
